@@ -1,8 +1,17 @@
 @layer schemes {
-  /* Dark, approved by Chris on 2026-12-14. The light scheme is still a
-     proposal, so every visitor gets dark for now, whatever their system
-     setting. The build fails if any pair here drops below its contrast
-     target (internal/check/palette.go). */
+  /* Dark was approved by Chris on 2026-12-14. Light is provisional: Chris
+     said to use these colours for now and still wants to review them.
+
+     Which scheme a visitor gets:
+     - With no choice saved, the page follows the system setting. Dark is
+       the default, and the media query below switches to light when the
+       system asks for light.
+     - Choosing Light or Dark in the footer picker sets data-theme on the
+       html element (theme.js) and wins over the system setting.
+
+     The build fails if any pair drops below its contrast target, or if
+     the system-light block stops matching the light block
+     (internal/check/palette.go). */
   :root,
   html[data-theme="dark"] {
     color-scheme: dark;
@@ -17,5 +26,37 @@
     --color-button_fill: #8EE3A6;
     --color-button_text: #0B1F3A;
     --color-focus: #FFFFFF;
+  }
+
+  html[data-theme="light"] {
+    color-scheme: light;
+    --color-bg: #E3EEF9;
+    --color-surface: #F4F8FC;
+    --color-text: #10261A;
+    --color-muted: #3D5446;
+    --color-heading: #1A5E34;
+    --color-link: #1D6B3B;
+    --color-border: #1D6B3B;
+    --color-border_alt: #2B6CB0;
+    --color-button_fill: #1D6B3B;
+    --color-button_text: #F4F8FC;
+    --color-focus: #0B1F3A;
+  }
+
+  @media (prefers-color-scheme: light) {
+    html:not([data-theme]) {
+      color-scheme: light;
+      --color-bg: #E3EEF9;
+      --color-surface: #F4F8FC;
+      --color-text: #10261A;
+      --color-muted: #3D5446;
+      --color-heading: #1A5E34;
+      --color-link: #1D6B3B;
+      --color-border: #1D6B3B;
+      --color-border_alt: #2B6CB0;
+      --color-button_fill: #1D6B3B;
+      --color-button_text: #F4F8FC;
+      --color-focus: #0B1F3A;
+    }
   }
 }

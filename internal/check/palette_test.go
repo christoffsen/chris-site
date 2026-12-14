@@ -23,7 +23,7 @@ func TestContrast(t *testing.T) {
 	}
 }
 
-// The approved dark scheme must pass as committed.
+// The committed schemes (approved dark, provisional light) must pass.
 func TestPaletteRepoSchemes(t *testing.T) {
 	b, err := os.ReadFile("../../static/css/schemes.css")
 	if err != nil {
@@ -55,5 +55,21 @@ func TestPaletteFailures(t *testing.T) {
 	}
 	if errs := Palette(`html[data-theme="x"] { --color-bg: #000000; }`); len(errs) == 0 {
 		t.Fatal("want errors for missing tokens")
+	}
+}
+
+func TestPaletteSystemLight(t *testing.T) {
+	light := `--color-bg: #FFFFFF; --color-surface: #FFFFFF;
+  --color-text: #000000; --color-muted: #000000; --color-heading: #000000;
+  --color-link: #000000; --color-border: #000000; --color-border_alt: #000000;
+  --color-focus: #000000; --color-button_fill: #000000; --color-button_text: #FFFFFF;`
+	css := `html[data-theme="light"] {` + light + `}
+@media (prefers-color-scheme: light) { html:not([data-theme]) {` + light + `} }`
+	if errs := Palette(css); len(errs) > 0 {
+		t.Fatalf("matching blocks failed: %v", errs)
+	}
+	drift := css[:strings.Index(css, "@media")] + strings.Replace(css[strings.Index(css, "@media"):], "--color-bg: #FFFFFF", "--color-bg: #FEFEFE", 1)
+	if errs := Palette(drift); len(errs) != 1 || !strings.Contains(errs[0].Error(), "doesn't match") {
+		t.Fatalf("want one mismatch error, got %v", errs)
 	}
 }

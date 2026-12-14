@@ -39,20 +39,32 @@ var (
 // Palette checks every scheme block in schemes.css. A block is a rule
 // whose selector names html[data-theme="..."]. Each block must define
 // every token in pairs, and each pair must meet its ratio.
+//
+// The system-light block (selector html:not([data-theme]), inside the
+// prefers-color-scheme media query) repeats the light scheme for visitors
+// who haven't picked one. CSS can't share the values, so it must match
+// the light block token for token.
 func Palette(css string) []error {
 	var errs []error
 	found := 0
+	schemes := map[string]map[string]string{}
+	var system map[string]string
 	for _, m := range blockRe.FindAllStringSubmatch(css, -1) {
+		tokens := map[string]string{}
+		for _, tm := range tokenRe.FindAllStringSubmatch(m[2], -1) {
+			tokens[tm[1]] = strings.ToUpper(tm[2])
+		}
+		if strings.Contains(m[1], ":not([data-theme])") {
+			system = tokens
+			continue
+		}
 		t := themeRe.FindStringSubmatch(m[1])
 		if t == nil {
 			continue
 		}
 		found++
 		scheme := t[1]
-		tokens := map[string]string{}
-		for _, tm := range tokenRe.FindAllStringSubmatch(m[2], -1) {
-			tokens[tm[1]] = tm[2]
-		}
+		schemes[scheme] = tokens
 		for _, p := range pairs {
 			fg, ok1 := tokens[p.fg]
 			bg, ok2 := tokens[p.bg]
@@ -68,6 +80,15 @@ func Palette(css string) []error {
 	}
 	if found == 0 {
 		errs = append(errs, fmt.Errorf(`schemes.css: no html[data-theme="..."] block found`))
+	}
+	if system != nil {
+		light, ok := schemes["light"]
+		switch {
+		case !ok:
+			errs = append(errs, fmt.Errorf("schemes.css: system-light block but no light scheme"))
+		case !sameTokens(system, light):
+			errs = append(errs, fmt.Errorf("schemes.css: system-light block doesn't match the light scheme"))
+		}
 	}
 	sort.Slice(errs, func(i, j int) bool { return errs[i].Error() < errs[j].Error() })
 	return errs
@@ -93,4 +114,16 @@ func luminance(hex string) float64 {
 		return math.Pow((c+0.055)/1.055, 2.4)
 	}
 	return 0.2126*ch(0) + 0.7152*ch(2) + 0.0722*ch(4)
+}
+
+func sameTokens(a, b map[string]string) bool {
+	if len(a) != len(b) {
+		return false
+	}
+	for k, v := range a {
+		if b[k] != v {
+			return false
+		}
+	}
+	return true
 }
