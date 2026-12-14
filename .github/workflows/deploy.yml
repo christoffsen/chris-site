@@ -56,8 +56,9 @@ jobs:
           key="$RUNNER_TEMP/deploy_key"
           known="$RUNNER_TEMP/known_hosts"
           trap 'rm -f "$key"' EXIT
-          printf '%s\n' "$DEPLOY_SSH_KEY" > "$key"
-          printf '%s\n' "$DEPLOY_KNOWN_HOSTS" > "$known"
+          # tr drops Windows line endings, which OpenSSH rejects in a key.
+          printf '%s\n' "$DEPLOY_SSH_KEY" | tr -d '\r' > "$key"
+          printf '%s\n' "$DEPLOY_KNOWN_HOSTS" | tr -d '\r' > "$known"
           ssh_cmd="ssh -i $key -o IdentitiesOnly=yes -o BatchMode=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=$known"
 
           rsync -rt --chmod=D755,F644 -e "$ssh_cmd" dist/ "deploy@$DEPLOY_HOST:$RELEASE/"
