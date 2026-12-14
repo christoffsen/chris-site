@@ -1,0 +1,46 @@
+{
+  "sample": true,
+  "experience": [
+    {
+      "title": "Sample role title",
+      "org": "Sample company",
+      "location": "City, Province",
+      "start": "2022-05",
+      "end": "",
+      "points": [
+        "One line on what the role covered.",
+        "One line on a result worth knowing about."
+      ]
+    },
+    {
+      "title": "Earlier sample role",
+      "org": "Another sample company",
+      "location": "City, Province",
+      "start": "2018-09",
+      "end": "2022-04",
+      "points": [
+        "One line on what the role covered."
+      ]
+    }
+  ],
+  "education": [
+    {
+      "title": "Sample degree or diploma",
+      "org": "Sample school",
+      "location": "City, Province",
+      "start": "2014-09",
+      "end": "2018-05",
+      "points": []
+    }
+  ],
+  "skills": [
+    {
+      "name": "Sample group",
+      "items": ["Skill one", "Skill two", "Skill three"]
+    },
+    {
+      "name": "Another group",
+      "items": ["Skill four", "Skill five"]
+    }
+  ]
+}

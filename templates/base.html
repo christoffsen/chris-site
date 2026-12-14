@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{.Site.Title}}</title>
+<meta name="description" content="{{.Site.Description}}">
+<link rel="preload" href="{{asset "fonts/ibm_plex_mono_bold.woff2"}}" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{{asset "css/main.css"}}">
+</head>
+<body>
+<a class="skip_link" href="#main">Skip to main content</a>
+<header class="site_header">
+{{template "crest.html" .}}
+</header>
+<main id="main" class="page">
+{{template "index.html" .}}
+</main>
+<footer class="site_footer page">
+<p>© {{.Site.Copyright}}. All rights reserved.</p>
+</footer>
+</body>
+</html>
