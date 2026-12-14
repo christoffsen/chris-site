@@ -1,0 +1,27 @@
+{
+  "sample": true,
+  "items": [
+    {
+      "name": "Sample project one",
+      "year": "2025",
+      "summary": "One or two sentences on what the project does and Chris's part in it.",
+      "tools": [
+        "Go",
+        "PostgreSQL"
+      ],
+      "link": "https://example.com/",
+      "link_text": "Sample project one source"
+    },
+    {
+      "name": "Sample project two",
+      "year": "2024",
+      "summary": "A project with no public link shows its summary and tools only.",
+      "tools": [
+        "TypeScript",
+        "React"
+      ],
+      "link": "",
+      "link_text": ""
+    }
+  ]
+}

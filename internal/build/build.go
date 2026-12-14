@@ -43,6 +43,13 @@ func Run(root, out string) error {
 	if err := cv.validate(); err != nil {
 		return err
 	}
+	var projects Projects
+	if err := readJSON(filepath.Join(root, "content", "projects.json"), &projects); err != nil {
+		return err
+	}
+	if err := projects.validate(); err != nil {
+		return err
+	}
 
 	schemes, err := os.ReadFile(filepath.Join(root, "static", "css", "schemes.css"))
 	if err != nil {
@@ -76,9 +83,10 @@ func Run(root, out string) error {
 
 	var page bytes.Buffer
 	data := struct {
-		Site Site
-		CV   CV
-	}{site, cv}
+		Site     Site
+		CV       CV
+		Projects Projects
+	}{site, cv, projects}
 	if err := tmpl.ExecuteTemplate(&page, "base.html", data); err != nil {
 		return err
 	}

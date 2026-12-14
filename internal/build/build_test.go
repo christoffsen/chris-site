@@ -95,3 +95,25 @@ func TestReadJSONRejectsUnknownKeys(t *testing.T) {
 		t.Fatal("want an error for an unknown key")
 	}
 }
+
+func TestProjectsValidate(t *testing.T) {
+	ok := Project{Name: "N", Year: "2025", Summary: "S", Link: "https://example.com/", LinkText: "L"}
+	if err := (Projects{Items: []Project{ok, {Name: "N", Year: "2024", Summary: "S"}}}).validate(); err != nil {
+		t.Fatal(err)
+	}
+	bad := map[string]Project{
+		"no name":     {Year: "2025", Summary: "S"},
+		"no summary":  {Name: "N", Year: "2025"},
+		"bad year":    {Name: "N", Year: "25", Summary: "S"},
+		"link alone":  {Name: "N", Year: "2025", Summary: "S", Link: "https://example.com/"},
+		"text alone":  {Name: "N", Year: "2025", Summary: "S", LinkText: "L"},
+		"http link":   {Name: "N", Year: "2025", Summary: "S", Link: "http://example.com/", LinkText: "L"},
+		"script link": {Name: "N", Year: "2025", Summary: "S", Link: "javascript:alert(1)", LinkText: "L"},
+		"relative":    {Name: "N", Year: "2025", Summary: "S", Link: "/x", LinkText: "L"},
+	}
+	for name, p := range bad {
+		if err := (Projects{Items: []Project{p}}).validate(); err == nil {
+			t.Errorf("%s: want an error", name)
+		}
+	}
+}

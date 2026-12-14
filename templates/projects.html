@@ -1,0 +1,13 @@
+{{define "projects.html"}}{{with .Projects.Items}}<section class="projects" aria-labelledby="projects_heading">
+<h2 id="projects_heading">Projects</h2>
+{{if $.Projects.Sample}}<p class="sample_note">Sample entries, to be replaced with Chris's own.</p>
+{{end}}<ul class="project_list">
+{{range .}}<li class="project_entry">
+<h3>{{.Name}}</h3>
+<p class="project_meta">{{.Year}}</p>
+<p>{{.Summary}}</p>
+{{with .Tools}}<ul class="tag_list">{{range .}}<li>{{.}}</li>{{end}}</ul>
+{{end}}{{if .Link}}<p><a href="{{.Link}}">{{.LinkText}}</a></p>
+{{end}}</li>
+{{end}}</ul>
+</section>{{end}}{{end}}
