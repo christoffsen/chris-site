@@ -47,6 +47,10 @@ func Run(root, out string) error {
 	if err := cv.validate(); err != nil {
 		return err
 	}
+	projects, err := readPortfolio(filepath.Join(root, "content", "portfolio"))
+	if err != nil {
+		return err
+	}
 
 	schemes, err := os.ReadFile(filepath.Join(root, "static", "css", "schemes.css"))
 	if err != nil {
@@ -80,9 +84,10 @@ func Run(root, out string) error {
 
 	var page bytes.Buffer
 	data := struct {
-		Site Site
-		CV   CV
-	}{site, cv}
+		Site     Site
+		CV       CV
+		Projects []Project
+	}{site, cv, projects}
 	if err := tmpl.ExecuteTemplate(&page, "base.html", data); err != nil {
 		return err
 	}

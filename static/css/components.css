@@ -108,7 +108,9 @@
     font-size: 0.9375rem;
   }
 
-  .cv_list {
+  /* Projects reuse the approved CV entry look; nothing new to approve. */
+  .cv_list,
+  .project_list {
     display: flex;
     flex-direction: column;
     gap: var(--space-m);
@@ -116,7 +118,8 @@
     list-style: none;
   }
 
-  .cv_entry {
+  .cv_entry,
+  .project_entry {
     display: flex;
     flex-direction: column;
     gap: var(--space-xs);
@@ -125,7 +128,8 @@
     border-inline-start: 2px solid var(--color-border);
   }
 
-  .cv_meta {
+  .cv_meta,
+  .project_meta {
     color: var(--color-muted);
     font-size: 0.9375rem;
   }
