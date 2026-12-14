@@ -6,6 +6,8 @@ import (
 	"fmt"
 	"net/url"
 	"os"
+	"path/filepath"
+	"sort"
 	"time"
 )
 
@@ -46,15 +48,11 @@ type PointGroup struct {
 	Points []string `json:"points"`
 }
 
-// Projects holds content/projects.json: the selected projects section.
-type Projects struct {
-	Sample bool      `json:"sample"`
-	Items  []Project `json:"items"`
-}
-
-// Project is one piece of selected work. Year is "YYYY". Link and
-// LinkText are optional, but come together; Link must be https.
+// Project is one piece of selected work, read from its own file in
+// content/portfolio/. Year is "YYYY". Link and LinkText are optional, but
+// come together; Link must be https. Sample marks placeholder entries.
 type Project struct {
+	Sample   bool     `json:"sample"`
 	Name     string   `json:"name"`
 	Year     string   `json:"year"`
 	Summary  string   `json:"summary"`
@@ -63,25 +61,50 @@ type Project struct {
 	LinkText string   `json:"link_text"`
 }
 
-func (p Projects) validate() error {
-	for _, it := range p.Items {
-		if it.Name == "" || it.Summary == "" {
-			return fmt.Errorf("projects.json: every project needs a name and a summary")
-		}
-		if _, err := time.Parse("2006", it.Year); err != nil {
-			return fmt.Errorf("projects.json: %s: year must be YYYY, got %q", it.Name, it.Year)
-		}
-		if (it.Link == "") != (it.LinkText == "") {
-			return fmt.Errorf("projects.json: %s: link and link_text come together", it.Name)
-		}
-		if it.Link != "" {
-			u, err := url.Parse(it.Link)
-			if err != nil || u.Scheme != "https" || u.Host == "" || u.User != nil {
-				return fmt.Errorf("projects.json: %s: link must be an https address, got %q", it.Name, it.Link)
-			}
+func (it Project) validate(file string) error {
+	if it.Name == "" || it.Summary == "" {
+		return fmt.Errorf("%s: a project needs a name and a summary", file)
+	}
+	if _, err := time.Parse("2006", it.Year); err != nil {
+		return fmt.Errorf("%s: year must be YYYY, got %q", file, it.Year)
+	}
+	if (it.Link == "") != (it.LinkText == "") {
+		return fmt.Errorf("%s: link and link_text come together", file)
+	}
+	if it.Link != "" {
+		u, err := url.Parse(it.Link)
+		if err != nil || u.Scheme != "https" || u.Host == "" || u.User != nil {
+			return fmt.Errorf("%s: link must be an https address, got %q", file, it.Link)
 		}
 	}
 	return nil
+}
+
+// readPortfolio reads every .json file in dir, newest year first, then by
+// name. A missing folder means no projects.
+func readPortfolio(dir string) ([]Project, error) {
+	names, err := filepath.Glob(filepath.Join(dir, "*.json"))
+	if err != nil {
+		return nil, err
+	}
+	var out []Project
+	for _, n := range names {
+		var p Project
+		if err := readJSON(n, &p); err != nil {
+			return nil, err
+		}
+		if err := p.validate(filepath.Base(n)); err != nil {
+			return nil, fmt.Errorf("portfolio/%w", err)
+		}
+		out = append(out, p)
+	}
+	sort.SliceStable(out, func(i, j int) bool {
+		if out[i].Year != out[j].Year {
+			return out[i].Year > out[j].Year
+		}
+		return out[i].Name < out[j].Name
+	})
+	return out, nil
 }
 
 // SkillGroup is a named list of skills.

@@ -96,10 +96,14 @@ func TestReadJSONRejectsUnknownKeys(t *testing.T) {
 	}
 }
 
-func TestProjectsValidate(t *testing.T) {
-	ok := Project{Name: "N", Year: "2025", Summary: "S", Link: "https://example.com/", LinkText: "L"}
-	if err := (Projects{Items: []Project{ok, {Name: "N", Year: "2024", Summary: "S"}}}).validate(); err != nil {
-		t.Fatal(err)
+func TestProjectValidate(t *testing.T) {
+	for _, ok := range []Project{
+		{Name: "N", Year: "2025", Summary: "S", Link: "https://example.com/", LinkText: "L"},
+		{Name: "N", Year: "2024", Summary: "S"},
+	} {
+		if err := ok.validate("x.json"); err != nil {
+			t.Error(err)
+		}
 	}
 	bad := map[string]Project{
 		"no name":     {Year: "2025", Summary: "S"},
@@ -112,8 +116,35 @@ func TestProjectsValidate(t *testing.T) {
 		"relative":    {Name: "N", Year: "2025", Summary: "S", Link: "/x", LinkText: "L"},
 	}
 	for name, p := range bad {
-		if err := (Projects{Items: []Project{p}}).validate(); err == nil {
+		if err := p.validate("x.json"); err == nil {
 			t.Errorf("%s: want an error", name)
 		}
+	}
+}
+
+func TestReadPortfolioOrder(t *testing.T) {
+	dir := t.TempDir()
+	for f, body := range map[string]string{
+		"a.json": `{"name":"Old","year":"2020","summary":"S"}`,
+		"b.json": `{"name":"Zed","year":"2025","summary":"S"}`,
+		"c.json": `{"name":"Abe","year":"2025","summary":"S"}`,
+	} {
+		if err := os.WriteFile(filepath.Join(dir, f), []byte(body), 0o644); err != nil {
+			t.Fatal(err)
+		}
+	}
+	got, err := readPortfolio(dir)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var names []string
+	for _, p := range got {
+		names = append(names, p.Name)
+	}
+	if strings.Join(names, ",") != "Abe,Zed,Old" {
+		t.Errorf("order = %v", names)
+	}
+	if none, err := readPortfolio(filepath.Join(dir, "missing")); err != nil || len(none) != 0 {
+		t.Errorf("missing folder: %v, %v", none, err)
 	}
 }

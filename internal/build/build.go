@@ -43,11 +43,8 @@ func Run(root, out string) error {
 	if err := cv.validate(); err != nil {
 		return err
 	}
-	var projects Projects
-	if err := readJSON(filepath.Join(root, "content", "projects.json"), &projects); err != nil {
-		return err
-	}
-	if err := projects.validate(); err != nil {
+	projects, err := readPortfolio(filepath.Join(root, "content", "portfolio"))
+	if err != nil {
 		return err
 	}
 
@@ -85,7 +82,7 @@ func Run(root, out string) error {
 	data := struct {
 		Site     Site
 		CV       CV
-		Projects Projects
+		Projects []Project
 	}{site, cv, projects}
 	if err := tmpl.ExecuteTemplate(&page, "base.html", data); err != nil {
 		return err
