@@ -26,14 +26,23 @@ type CV struct {
 }
 
 // Entry is one job or one course of study. Start and End are "YYYY-MM";
-// an empty End means the entry is current.
+// an empty End means the entry is current, and an empty Start shows only
+// the month it ended.
 type Entry struct {
-	Title    string   `json:"title"`
-	Org      string   `json:"org"`
-	Location string   `json:"location"`
-	Start    string   `json:"start"`
-	End      string   `json:"end"`
-	Points   []string `json:"points"`
+	Title    string       `json:"title"`
+	Org      string       `json:"org"`
+	Location string       `json:"location"`
+	Start    string       `json:"start"`
+	End      string       `json:"end"`
+	Points   []string     `json:"points"`
+	Groups   []PointGroup `json:"groups"`
+}
+
+// PointGroup is a run of points under a short heading, as a CV splits a
+// role into areas such as Leadership.
+type PointGroup struct {
+	Name   string   `json:"name"`
+	Points []string `json:"points"`
 }
 
 // SkillGroup is a named list of skills.
@@ -63,16 +72,29 @@ func (c CV) validate() error {
 			if e.Title == "" || e.Org == "" {
 				return fmt.Errorf("cv.json: an entry is missing its title or org")
 			}
-			start, err := parseMonth(e.Start)
-			if err != nil {
-				return fmt.Errorf("cv.json: %s: start: %w", e.Title, err)
+			for _, g := range e.Groups {
+				if g.Name == "" || len(g.Points) == 0 {
+					return fmt.Errorf("cv.json: %s: a group is missing its name or points", e.Title)
+				}
+			}
+			// An entry may give only the month it ended, as a CV often does
+			// for a degree, but it needs at least one date.
+			if e.Start == "" && e.End == "" {
+				return fmt.Errorf("cv.json: %s: needs a start or an end", e.Title)
+			}
+			var start time.Time
+			if e.Start != "" {
+				var err error
+				if start, err = parseMonth(e.Start); err != nil {
+					return fmt.Errorf("cv.json: %s: start: %w", e.Title, err)
+				}
 			}
 			if e.End != "" {
 				end, err := parseMonth(e.End)
 				if err != nil {
 					return fmt.Errorf("cv.json: %s: end: %w", e.Title, err)
 				}
-				if end.Before(start) {
+				if e.Start != "" && end.Before(start) {
 					return fmt.Errorf("cv.json: %s: ends before it starts", e.Title)
 				}
 			}
