@@ -62,15 +62,18 @@ func TestSafeOut(t *testing.T) {
 func TestValidate(t *testing.T) {
 	ok := Entry{Title: "T", Org: "O", Start: "2020-01", End: "2021-02"}
 	endOnly := Entry{Title: "T", Org: "O", End: "2021-02"}
-	if err := (CV{Experience: []Entry{ok}, Education: []Entry{endOnly}}).validate(); err != nil {
+	grouped := Entry{Title: "T", Org: "O", Start: "2020-01", Groups: []PointGroup{{Name: "G", Points: []string{"p"}}}}
+	if err := (CV{Experience: []Entry{ok, grouped}, Education: []Entry{endOnly}}).validate(); err != nil {
 		t.Fatal(err)
 	}
 	bad := map[string]Entry{
-		"no org":     {Title: "T", Start: "2020-01"},
-		"bad start":  {Title: "T", Org: "O", Start: "2020"},
-		"bad end":    {Title: "T", Org: "O", Start: "2020-01", End: "soon"},
-		"ends early": {Title: "T", Org: "O", Start: "2020-05", End: "2020-01"},
-		"no dates":   {Title: "T", Org: "O"},
+		"no org":      {Title: "T", Start: "2020-01"},
+		"bad start":   {Title: "T", Org: "O", Start: "2020"},
+		"bad end":     {Title: "T", Org: "O", Start: "2020-01", End: "soon"},
+		"ends early":  {Title: "T", Org: "O", Start: "2020-05", End: "2020-01"},
+		"no dates":    {Title: "T", Org: "O"},
+		"group name":  {Title: "T", Org: "O", Start: "2020-01", Groups: []PointGroup{{Points: []string{"p"}}}},
+		"empty group": {Title: "T", Org: "O", Start: "2020-01", Groups: []PointGroup{{Name: "G"}}},
 	}
 	for name, e := range bad {
 		if err := (CV{Education: []Entry{e}}).validate(); err == nil {

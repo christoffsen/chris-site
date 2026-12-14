@@ -5,5 +5,9 @@
 {{with .Points}}<ul class="cv_points">
 {{range .}}<li>{{.}}</li>
 {{end}}</ul>
+{{end}}{{range .Groups}}<h5 class="cv_group_name">{{.Name}}</h5>
+<ul class="cv_points">
+{{range .Points}}<li>{{.}}</li>
+{{end}}</ul>
 {{end}}</li>
 {{end}}

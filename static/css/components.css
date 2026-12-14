@@ -134,6 +134,14 @@
     padding-inline-start: 1.25rem;
   }
 
+  /* Proposal, not yet approved: the CV's own sub-headings inside a role. */
+  .cv_group_name {
+    margin-block-start: var(--space-xs);
+    color: var(--color-heading);
+    font-size: 0.9375rem;
+    font-weight: 600;
+  }
+
   .skills {
     display: flex;
     flex-direction: column;
