@@ -12,6 +12,16 @@
 <body>
 <a class="skip_link" href="#main">Skip to main content</a>
 <header class="site_header">
+<p class="theme_picker" id="theme_picker" hidden>
+<label for="theme_select">Colours</label>
+<span class="theme_select">
+<select id="theme_select">
+<option value="system">Match my system</option>
+<option value="light">Light</option>
+<option value="dark">Dark</option>
+</select>
+</span>
+</p>
 {{template "crest.html" .}}
 </header>
 <main id="main" class="page">
@@ -19,14 +29,6 @@
 </main>
 <footer class="site_footer page">
 <p>© {{.Site.Copyright}}. All rights reserved.</p>
-<p class="theme_picker" id="theme_picker" hidden>
-<label for="theme_select">Colours</label>
-<select id="theme_select">
-<option value="system">Match my system</option>
-<option value="light">Light</option>
-<option value="dark">Dark</option>
-</select>
-</p>
 </footer>
 </body>
 </html>
