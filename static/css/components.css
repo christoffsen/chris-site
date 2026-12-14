@@ -177,24 +177,61 @@
   }
 
   /* Proposal for Chris: the theme picker sits at the top right, above the
-     name, with the browser's own select styled in the page's colours. */
+     name. The label uses the title font, and the box takes the skill tag
+     look (blue outline, rounded corners, muted text) with a green arrow.
+     The browser's own arrow is removed so it looks the same everywhere. */
   .theme_picker:not([hidden]) {
     display: flex;
     flex-wrap: wrap;
     justify-content: flex-end;
     gap: var(--space-xs);
-    align-items: baseline;
+    align-items: center;
     padding-inline: var(--space-m);
-    color: var(--color-muted);
-    font-size: 0.9375rem;
+    font-size: 0.875rem;
   }
 
-  .theme_picker select {
-    padding: 0.125rem var(--space-xs);
-    border: 1px solid var(--color-border);
-    border-radius: 2px;
+  .theme_picker label {
+    color: var(--color-heading);
+    font-family: var(--font-title);
+    font-weight: 700;
+  }
+
+  .theme_select {
+    position: relative;
+    display: inline-flex;
+  }
+
+  .theme_select select {
+    appearance: none;
+    padding: 0.125rem 1.75rem 0.125rem 0.5rem;
+    border: 1px solid var(--color-border_alt);
+    border-radius: 3px;
+    background: transparent;
+    color: var(--color-muted);
+    font: inherit;
+    cursor: pointer;
+  }
+
+  .theme_select select:hover {
+    border-color: var(--color-border);
+    color: var(--color-text);
+  }
+
+  .theme_select option {
     background: var(--color-surface);
     color: var(--color-text);
-    font: inherit;
+  }
+
+  .theme_select::after {
+    content: "";
+    position: absolute;
+    inset-inline-end: 0.625rem;
+    inset-block-start: 50%;
+    width: 0.375rem;
+    height: 0.375rem;
+    border-inline-end: 2px solid var(--color-link);
+    border-block-end: 2px solid var(--color-link);
+    transform: translateY(-70%) rotate(45deg);
+    pointer-events: none;
   }
 }
