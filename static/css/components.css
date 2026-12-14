@@ -176,13 +176,17 @@
     font-size: 0.875rem;
   }
 
-  /* Proposal for Chris: the theme picker sits in the footer, with the
-     browser's own select styled in the page's colours. */
+  /* Proposal for Chris: the theme picker sits at the top right, above the
+     name, with the browser's own select styled in the page's colours. */
   .theme_picker:not([hidden]) {
     display: flex;
     flex-wrap: wrap;
+    justify-content: flex-end;
     gap: var(--space-xs);
     align-items: baseline;
+    padding-inline: var(--space-m);
+    color: var(--color-muted);
+    font-size: 0.9375rem;
   }
 
   .theme_picker select {
