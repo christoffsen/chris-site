@@ -1,0 +1,81 @@
+name: build
+
+on:
+  push:
+  pull_request:
+
+permissions: {}
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  GOPROXY: "off"
+  GOTOOLCHAIN: local
+
+jobs:
+  site:
+    name: Test and build the site
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # The runner image ships Go in its tool cache. go.mod needs no modules
+      # from outside, so no setup action or download is needed.
+      - name: Put the runner's Go on the path
+        run: |
+          if ! command -v go >/dev/null; then
+            gobin=$(ls -d "$RUNNER_TOOL_CACHE"/go/*/x64/bin | sort -V | tail -n 1)
+            echo "$gobin" >> "$GITHUB_PATH"
+          fi
+
+      - name: Check formatting
+        run: |
+          go version
+          unformatted=$(gofmt -l .)
+          if [ -n "$unformatted" ]; then
+            echo "Not gofmt-formatted:"
+            echo "$unformatted"
+            exit 1
+          fi
+
+      - name: Vet
+        run: go vet ./...
+
+      - name: Test
+        run: go test ./...
+
+      # The build runs the contrast, inline-code, link and accessibility
+      # checks itself and fails if any of them fail.
+      - name: Build
+        run: go run ./cmd/build -out dist
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: dist
+          path: dist/
+          if-no-files-found: error
+          retention-days: 14
+
+  workflows:
+    name: Lint workflows with zizmor
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # zizmor's own image, pinned by digest, so no package manager runs.
+      - name: Run zizmor
+        run: >-
+          docker run --rm --network none
+          -v "$PWD:/src:ro" -w /src
+          ghcr.io/zizmorcore/zizmor:1.33.1@sha256:ecd3ffe6158de1322e05a044ed43749bee12b1dccb7e1a7859bc6ac4b2a1c516
+          --offline .github/
