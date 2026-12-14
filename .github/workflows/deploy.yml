@@ -1,0 +1,69 @@
+name: deploy
+
+on:
+  push:
+    branches: [main]
+
+permissions: {}
+
+# One deploy at a time, and never cancel one that has started.
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+env:
+  GOPROXY: "off"
+  GOTOOLCHAIN: local
+
+jobs:
+  deploy:
+    name: Build and upload to celder.ca
+    runs-on: ubuntu-24.04
+    environment:
+      name: production
+      url: https://celder.ca/
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Put the runner's Go on the path
+        run: |
+          if ! command -v go >/dev/null; then
+            gobin=$(ls -d "$RUNNER_TOOL_CACHE"/go/*/x64/bin | sort -V | tail -n 1)
+            echo "$gobin" >> "$GITHUB_PATH"
+          fi
+
+      - name: Test
+        run: go test ./...
+
+      - name: Build
+        run: go run ./cmd/build -out dist
+
+      # The key can only write into /srv/site/releases on the server. The
+      # host key is pinned, so the upload fails rather than trust a new one.
+      - name: Upload the release
+        env:
+          DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          DEPLOY_HOST: ${{ vars.DEPLOY_HOST }}
+          DEPLOY_KNOWN_HOSTS: ${{ vars.DEPLOY_KNOWN_HOSTS }}
+          RELEASE: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          umask 077
+          key="$RUNNER_TEMP/deploy_key"
+          known="$RUNNER_TEMP/known_hosts"
+          trap 'rm -f "$key"' EXIT
+          printf '%s\n' "$DEPLOY_SSH_KEY" > "$key"
+          printf '%s\n' "$DEPLOY_KNOWN_HOSTS" > "$known"
+          ssh_cmd="ssh -i $key -o IdentitiesOnly=yes -o BatchMode=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=$known"
+
+          rsync -rt --chmod=D755,F644 -e "$ssh_cmd" dist/ "deploy@$DEPLOY_HOST:$RELEASE/"
+
+          # The marker goes last, so the server only switches to a complete
+          # upload.
+          marker="$RUNNER_TEMP/$RELEASE.ready"
+          : > "$marker"
+          rsync -t -e "$ssh_cmd" "$marker" "deploy@$DEPLOY_HOST:"
