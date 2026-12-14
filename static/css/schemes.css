@@ -1,0 +1,21 @@
+@layer schemes {
+  /* Dark, approved by Chris on 2026-12-14. The light scheme is still a
+     proposal, so every visitor gets dark for now, whatever their system
+     setting. The build fails if any pair here drops below its contrast
+     target (internal/check/palette.go). */
+  :root,
+  html[data-theme="dark"] {
+    color-scheme: dark;
+    --color-bg: #0B1F3A;
+    --color-surface: #0F2E46;
+    --color-text: #E3F6E9;
+    --color-muted: #A9D9BA;
+    --color-heading: #B6F2C8;
+    --color-link: #8EE3A6;
+    --color-border: #8EE3A6;
+    --color-border_alt: #55BBFF;
+    --color-button_fill: #8EE3A6;
+    --color-button_text: #0B1F3A;
+    --color-focus: #FFFFFF;
+  }
+}

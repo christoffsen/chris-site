@@ -1,0 +1,9 @@
+{{define "cv_entry.html"}}<li class="cv_entry">
+<h4>{{.Title}}</h4>
+<p class="cv_meta">{{.Org}}{{if .Location}}, {{.Location}}{{end}}<br>
+<time datetime="{{.Start}}">{{month .Start}}</time> to {{if .End}}<time datetime="{{.End}}">{{month .End}}</time>{{else}}present{{end}}</p>
+{{with .Points}}<ul class="cv_points">
+{{range .}}<li>{{.}}</li>
+{{end}}</ul>
+{{end}}</li>
+{{end}}

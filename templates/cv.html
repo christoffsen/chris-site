@@ -1,0 +1,17 @@
+{{define "cv.html"}}<section class="cv" aria-labelledby="cv_heading">
+<h2 id="cv_heading">CV</h2>
+{{if .CV.Sample}}<p class="sample_note">Sample entries, to be replaced with Chris's own.</p>
+{{end}}{{with .CV.Experience}}<h3>Experience</h3>
+<ol class="cv_list">
+{{range .}}{{template "cv_entry.html" .}}{{end}}</ol>
+{{end}}{{with .CV.Education}}<h3>Education</h3>
+<ol class="cv_list">
+{{range .}}{{template "cv_entry.html" .}}{{end}}</ol>
+{{end}}{{with .CV.Skills}}<h3>Skills</h3>
+<dl class="skills">
+{{range .}}<div class="skill_group">
+<dt>{{.Name}}</dt>
+<dd><ul class="tag_list">{{range .Items}}<li>{{.}}</li>{{end}}</ul></dd>
+</div>
+{{end}}</dl>
+{{end}}</section>{{end}}

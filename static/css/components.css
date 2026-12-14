@@ -1,0 +1,170 @@
+@layer components {
+  /* Links in running text are always underlined. */
+  a {
+    color: var(--color-link);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+  }
+
+  a:hover {
+    text-decoration-thickness: 3px;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-focus);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  /* Hidden until it has keyboard focus, then shown at the top left. */
+  .skip_link {
+    position: absolute;
+    inset-block-start: var(--space-s);
+    inset-inline-start: var(--space-s);
+    z-index: 1;
+    padding: var(--space-xs) var(--space-s);
+    background: var(--color-button_fill);
+    color: var(--color-button_text);
+    font-weight: 600;
+    transform: translateY(-200%);
+  }
+
+  .skip_link:focus {
+    transform: none;
+  }
+
+  /* Title and its border: a 2 px line under the title that runs to the
+     right edge, and on the left bends up toward the text. */
+  .crest {
+    position: relative;
+    padding-block-end: var(--crest-gap);
+  }
+
+  .crest_line {
+    position: absolute;
+    inset-inline: var(--crest-inset) 0;
+    inset-block-end: 0;
+    border-block-end: 2px solid var(--color-border);
+  }
+
+  .crest_bend {
+    position: absolute;
+    inset-inline-start: calc(var(--crest-inset) - 1px);
+    inset-block-end: 0;
+    width: calc(var(--crest-lean) + 2px);
+    height: calc(var(--crest-rise) + 2px);
+    overflow: visible;
+  }
+
+  .crest_bend path {
+    fill: none;
+    stroke: var(--color-border);
+    stroke-width: 2;
+    stroke-linecap: square;
+    vector-effect: non-scaling-stroke;
+  }
+
+  .site_title {
+    padding-inline: calc(var(--crest-inset) + var(--crest-lean) + var(--crest-side)) var(--space-m);
+    color: var(--color-heading);
+    font-family: var(--font-title);
+    font-weight: 700;
+    font-size: clamp(2.125rem, 1.5rem + 3vw, 3.5rem);
+    line-height: 1.05;
+  }
+
+  h2,
+  h3,
+  h4 {
+    color: var(--color-heading);
+    line-height: 1.2;
+  }
+
+  h2 {
+    font-size: clamp(1.75rem, 1.4rem + 1.5vw, 2.375rem);
+  }
+
+  h3 {
+    margin-block-start: var(--space-m);
+    font-size: 1.3125rem;
+  }
+
+  h4 {
+    font-size: 1.125rem;
+  }
+
+  .about p {
+    max-width: var(--measure);
+  }
+
+  /* Says in words that the content is a placeholder; the dashed rule is a
+     second cue, not the only one. */
+  .sample_note {
+    max-width: var(--measure);
+    padding-inline-start: var(--space-s);
+    border-inline-start: 2px dashed var(--color-border_alt);
+    color: var(--color-muted);
+    font-size: 0.9375rem;
+  }
+
+  .cv_list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-m);
+    padding: 0;
+    list-style: none;
+  }
+
+  .cv_entry {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
+    max-width: var(--measure);
+    padding-inline-start: var(--space-s);
+    border-inline-start: 2px solid var(--color-border);
+  }
+
+  .cv_meta {
+    color: var(--color-muted);
+    font-size: 0.9375rem;
+  }
+
+  .cv_points {
+    padding-inline-start: 1.25rem;
+  }
+
+  .skills {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-s);
+  }
+
+  .skill_group {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--space-xs) var(--space-s);
+  }
+
+  .skill_group dt {
+    flex: 0 0 10rem;
+    font-weight: 600;
+  }
+
+  .tag_list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-xs);
+    padding: 0;
+    list-style: none;
+  }
+
+  .tag_list li {
+    padding: 0.0625rem 0.5rem;
+    border: 1px solid var(--color-border_alt);
+    border-radius: 3px;
+    color: var(--color-muted);
+    font-size: 0.875rem;
+  }
+}

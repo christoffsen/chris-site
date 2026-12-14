@@ -1,0 +1,92 @@
+package build
+
+import (
+	"os"
+	"path/filepath"
+	"regexp"
+	"strings"
+	"testing"
+)
+
+// Builds the repository's own content, so a broken template, stylesheet or
+// content file fails the tests as well as the build.
+func TestRunRepo(t *testing.T) {
+	out := t.TempDir()
+	if err := Run("../..", out); err != nil {
+		t.Fatal(err)
+	}
+	b, err := os.ReadFile(filepath.Join(out, "index.html"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	html := string(b)
+
+	css := regexp.MustCompile(`href="/(css/main\.[0-9a-f]{8}\.css)"`).FindStringSubmatch(html)
+	if css == nil {
+		t.Fatal("index.html doesn't link a hashed main.css")
+	}
+	sheet, err := os.ReadFile(filepath.Join(out, css[1]))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !strings.HasPrefix(string(sheet), "@layer reset, tokens, schemes, layout, components;") {
+		t.Error("main.css doesn't start with the layer order")
+	}
+	font := regexp.MustCompile(`url\("/(fonts/ibm_plex_mono_bold\.[0-9a-f]{8}\.woff2)"\)`).FindStringSubmatch(string(sheet))
+	if font == nil {
+		t.Fatal("main.css doesn't point at the hashed title font")
+	}
+	if _, err := os.Stat(filepath.Join(out, font[1])); err != nil {
+		t.Error(err)
+	}
+	if !strings.Contains(html, `href="/`+font[1]+`"`) {
+		t.Error("the title font isn't preloaded at its hashed path")
+	}
+	if _, err := os.Stat(filepath.Join(out, "fonts", "OFL.txt")); err != nil {
+		t.Error("the font license isn't copied: ", err)
+	}
+}
+
+func TestSafeOut(t *testing.T) {
+	root := t.TempDir()
+	for _, bad := range []string{root, filepath.Dir(root), "/"} {
+		if err := safeOut(root, bad); err == nil {
+			t.Errorf("safeOut(%q) allowed", bad)
+		}
+	}
+	if err := safeOut(root, filepath.Join(root, "dist")); err != nil {
+		t.Error(err)
+	}
+}
+
+func TestValidate(t *testing.T) {
+	ok := Entry{Title: "T", Org: "O", Start: "2020-01", End: "2021-02"}
+	if err := (CV{Experience: []Entry{ok}}).validate(); err != nil {
+		t.Fatal(err)
+	}
+	bad := map[string]Entry{
+		"no org":     {Title: "T", Start: "2020-01"},
+		"bad start":  {Title: "T", Org: "O", Start: "2020"},
+		"bad end":    {Title: "T", Org: "O", Start: "2020-01", End: "soon"},
+		"ends early": {Title: "T", Org: "O", Start: "2020-05", End: "2020-01"},
+	}
+	for name, e := range bad {
+		if err := (CV{Education: []Entry{e}}).validate(); err == nil {
+			t.Errorf("%s: want an error", name)
+		}
+	}
+	if got := monthText("2022-05"); got != "May 2022" {
+		t.Errorf("monthText = %q", got)
+	}
+}
+
+func TestReadJSONRejectsUnknownKeys(t *testing.T) {
+	p := filepath.Join(t.TempDir(), "site.json")
+	if err := os.WriteFile(p, []byte(`{"title":"x","titel":"y"}`), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	var s Site
+	if err := readJSON(p, &s); err == nil {
+		t.Fatal("want an error for an unknown key")
+	}
+}

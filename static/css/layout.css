@@ -1,0 +1,38 @@
+@layer layout {
+  body {
+    background: var(--color-bg);
+    color: var(--color-text);
+    font: 1.0625rem/1.6 var(--font-body);
+  }
+
+  /* One column, centered, at most --page-width wide. */
+  .site_header,
+  .page {
+    width: min(100%, var(--page-width));
+    margin-inline: auto;
+  }
+
+  .site_header {
+    padding-block-start: var(--space-l);
+  }
+
+  main.page {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xl);
+    padding: var(--space-l) var(--space-m);
+  }
+
+  main.page > section {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-s);
+  }
+
+  .site_footer {
+    padding: var(--space-m);
+    border-block-start: 1px solid var(--color-border);
+    color: var(--color-muted);
+    font-size: 0.9375rem;
+  }
+}

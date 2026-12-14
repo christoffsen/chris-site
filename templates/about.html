@@ -1,0 +1,5 @@
+{{define "about.html"}}<section class="about" aria-labelledby="about_heading">
+<h2 id="about_heading">About</h2>
+{{if .Site.Sample}}<p class="sample_note">Sample text, to be replaced with Chris's own.</p>
+{{end}}{{range .Site.About}}<p>{{.}}</p>
+{{end}}</section>{{end}}
