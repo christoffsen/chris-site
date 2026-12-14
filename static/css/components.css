@@ -199,4 +199,22 @@
     color: var(--color-muted);
     font-size: 0.875rem;
   }
+
+  /* Proposal for Chris: the theme picker sits in the footer, with the
+     browser's own select styled in the page's colours. */
+  .theme_picker:not([hidden]) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-xs);
+    align-items: baseline;
+  }
+
+  .theme_picker select {
+    padding: 0.125rem var(--space-xs);
+    border: 1px solid var(--color-border);
+    border-radius: 2px;
+    background: var(--color-surface);
+    color: var(--color-text);
+    font: inherit;
+  }
 }
