@@ -47,11 +47,20 @@ jobs:
       - name: Upload the release
         env:
           DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
-          DEPLOY_HOST: ${{ vars.DEPLOY_HOST }}
-          DEPLOY_KNOWN_HOSTS: ${{ vars.DEPLOY_KNOWN_HOSTS }}
+          # Neither of these is secret, but either kind of setting works.
+          DEPLOY_HOST: ${{ vars.DEPLOY_HOST || secrets.DEPLOY_HOST }}
+          DEPLOY_KNOWN_HOSTS: ${{ vars.DEPLOY_KNOWN_HOSTS || secrets.DEPLOY_KNOWN_HOSTS }}
           RELEASE: ${{ github.sha }}
         run: |
           set -euo pipefail
+          missing=
+          for name in DEPLOY_SSH_KEY DEPLOY_HOST DEPLOY_KNOWN_HOSTS; do
+            [ -n "${!name}" ] || missing="$missing $name"
+          done
+          if [ -n "$missing" ]; then
+            echo "::error::The production environment has no value for:$missing"
+            exit 1
+          fi
           umask 077
           key="$RUNNER_TEMP/deploy_key"
           known="$RUNNER_TEMP/known_hosts"
