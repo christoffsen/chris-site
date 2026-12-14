@@ -2,9 +2,8 @@
   "title": "Chris Elder",
   "description": "CV and selected work of Chris Elder.",
   "copyright": "2026 Chris Elder",
-  "sample": true,
+  "sample": false,
   "about": [
-    "A short introduction goes here: what Chris does, the kind of work Chris takes on, and how to get in touch.",
-    "A second paragraph can say what Chris is working on now."
+    "People-first engineering manager with 10+ years of experience in enterprise software, currently running a startup-style practice management system (PMS) product team inside a large org. Grew a 4-person team through a strategic pivot into an 8-person engineering org, building the case for a multi-year platform unification recovering ~25% of development capacity and absorbing a separate DevOps team to streamline delivery. Passionate about growing people, sharing knowledge, and building teams that lift each other up. Uses AI tooling daily and has established AI-assisted practices as team defaults. Completed a B.Sc. in Applied Computer Science part-time, ending May 2025."
   ]
 }

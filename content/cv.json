@@ -1,46 +1,151 @@
 {
-  "sample": true,
+  "sample": false,
   "experience": [
     {
-      "title": "Sample role title",
-      "org": "Sample company",
-      "location": "City, Province",
-      "start": "2022-05",
+      "title": "Software Engineering Manager",
+      "org": "Henry Schein One",
+      "location": "",
+      "start": "2026-04",
       "end": "",
       "points": [
-        "One line on what the role covered.",
-        "One line on a result worth knowing about."
+        "Leading execution of the multi-year platform unification, coordinating an 8-person team alongside a 100-person engineering org.",
+        "Rescoped the platform unification to code unification, deferring the infrastructure migration when updated estimates no longer justified trading control for savings.",
+        "Established a previously nonexistent DevOps III level by defining its scope and technical responsibilities; now coaching an engineer toward promotion through structured levelling criteria and visible-project placement.",
+        "Sustained strong retention through significant organisational change; only departures came from medical leave and a country relocation. Lead the most diverse engineering team in the org.",
+        "Adopting agentic AI tooling (Cursor, Claude) for daily engineering leadership workflows including code review via GitLab MCP integration, sprint review summarisation, and merge-branch diff tracking for the platform unification.",
+        "Forked an open-source Atlassian MCP server to enable cross-instance Jira and Confluence search across the parent company and our own Atlassian environments, saving hours of manual search. Ran team show-and-tells to share AI tooling learnings and raise team adoption.",
+        "Established AI-assisted unit testing as a team default and empowered a senior engineer to share it with the product's engineering skill repo."
       ]
     },
     {
-      "title": "Earlier sample role",
-      "org": "Another sample company",
-      "location": "City, Province",
-      "start": "2018-09",
-      "end": "2022-04",
+      "title": "Software Team Lead",
+      "org": "Henry Schein One",
+      "location": "",
+      "start": "2021-07",
+      "end": "2026-03",
       "points": [
-        "One line on what the role covered."
+        "Joined as Senior Software Engineer; promoted to Team Lead during strategic pivot.",
+        "Established the technical roadmap and architectural direction during a strategic pivot, keeping a complex product alive with a 4-person team.",
+        "Planned and delivered the bulk simulation patients feature, used by most of our ~110 clients and a top-3 feature in sales demos, with thousands created and managed.",
+        "Built the business case for a multi-year platform unification by quantifying the cost of ongoing down-merges, recovering ~25% of team development capacity on completion.",
+        "Led sprint planning, backlog prioritisation, and technical scoping with product across a heterogeneous release cadence: large platform down-merges, feature and bugfix releases, and zero-downtime updates.",
+        "Sustained <1 incident per month and near-zero change failure rate through deliberate up-front testing and zero-downtime deploys.",
+        "Own the team's security finding backlog (Wiz, Snyk), directing remediation including a recent Spring Boot upgrade on our evaluations microservice.",
+        "Advocated to senior leadership for absorbing the shared DevOps team. Drove restructuring when the DevOps manager departed, gaining 2 DevOps engineers and synthesizing a successful hybrid team.",
+        "Built cross-functional relationships across 8 departments from scratch, serving as primary engineering contact for support escalations, sales enablement, HECVAT requests, and feature feasibility.",
+        "Advised leadership to offboard a problematic customer creating significant technical debt; recommendation accepted, offboarding in progress.",
+        "Rebuilt team identity following the strategic pivot, contributing to local-office eNPS improvement from -20 to +10 over two years.",
+        "Drove Mac adoption across the local office, making local builds 3x faster (18min to 6min).",
+        "Cross-training engineers across 7+ code areas (ETL, imaging, SMS integrations, evaluations microservice, scheduling) to reduce single-points-of-knowledge and build broad ownership.",
+        "Coached an 8-month co-op from onboarding to shipping an 8-point ticket, our highest complexity rating.",
+        "Established and ran a recurring lunch-and-learn program for the local engineering group, with ~10 sessions on Git, AWS Aurora, ETL, and Confluent. Delegated facilitation over time for growth.",
+        "Built onboarding workflows that get new engineers submitting code in their first week."
+      ]
+    },
+    {
+      "title": "Software Engineer",
+      "org": "Electronic Arts",
+      "location": "",
+      "start": "2018-01",
+      "end": "2021-06",
+      "points": [
+        "Member of EA’s Preservation team, responsible for curating an internal archive of hundreds of game titles spanning platforms from J2ME to Wii.",
+        "Built Python and MongoDB pipelines to harvest and transform multi-gigabyte text logs, automating manual workflows and enabling parallel processing.",
+        "Rebuilt the product front-end from legacy Polymer to Vue.js in partnership with a UX specialist, improving performance, usability, and visual quality for internal users.",
+        "Built back-end features in Java with SQL Server on the Nuxeo platform; managed AWS infrastructure and GitLab CI/CD pipelines."
+      ]
+    },
+    {
+      "title": "Software Developer & Project Manager",
+      "org": "Aggressive Tube Bending",
+      "location": "",
+      "start": "2013-09",
+      "end": "2017-09",
+      "points": [
+        "Built a customer order search tool that gave sales staff self-serve access to ERP order data for the first time, freeing hours of technical staff time.",
+        "Developed a machine vision system with networking, multithreading, and touch UI.",
+        "Administered Windows domain: hardware, domain, networking, firewall, backups, and antivirus."
       ]
     }
   ],
   "education": [
     {
-      "title": "Sample degree or diploma",
-      "org": "Sample school",
-      "location": "City, Province",
-      "start": "2014-09",
-      "end": "2018-05",
+      "title": "Bachelor of Applied Computer Science, with Distinction",
+      "org": "British Columbia Institute of Technology (BCIT)",
+      "location": "",
+      "start": "",
+      "end": "2025-05",
+      "points": []
+    },
+    {
+      "title": "Diploma, Computer Systems Technology",
+      "org": "British Columbia Institute of Technology (BCIT)",
+      "location": "",
+      "start": "",
+      "end": "2013-06",
       "points": []
     }
   ],
   "skills": [
     {
-      "name": "Sample group",
-      "items": ["Skill one", "Skill two", "Skill three"]
+      "name": "Languages",
+      "items": [
+        "JavaScript / TypeScript",
+        "Java",
+        "Groovy",
+        "Python",
+        "C# / .NET",
+        "C / C++",
+        "SQL",
+        "Bash / PowerShell"
+      ]
     },
     {
-      "name": "Another group",
-      "items": ["Skill four", "Skill five"]
+      "name": "Front-End",
+      "items": [
+        "React",
+        "Vue.js",
+        "Backbone.js",
+        "HTML & CSS"
+      ]
+    },
+    {
+      "name": "Back-End & Data",
+      "items": [
+        "PostgreSQL",
+        "MSSQL",
+        "MongoDB",
+        "REST APIs"
+      ]
+    },
+    {
+      "name": "Infrastructure & Observability",
+      "items": [
+        "AWS",
+        "GitLab CI/CD",
+        "Docker",
+        "Splunk",
+        "Dynatrace",
+        "SolarWinds DPA"
+      ]
+    },
+    {
+      "name": "AI-Assisted Engineering",
+      "items": [
+        "Cursor, agentic workflows",
+        "MCP server forking and integration",
+        "custom skills, slash commands, and scripts",
+        "team enablement and show-and-tells"
+      ]
+    },
+    {
+      "name": "Engineering Management",
+      "items": [
+        "hiring",
+        "performance reviews",
+        "roadmap ownership",
+        "stakeholder communication"
+      ]
     }
   ]
 }

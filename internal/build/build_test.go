@@ -61,7 +61,8 @@ func TestSafeOut(t *testing.T) {
 
 func TestValidate(t *testing.T) {
 	ok := Entry{Title: "T", Org: "O", Start: "2020-01", End: "2021-02"}
-	if err := (CV{Experience: []Entry{ok}}).validate(); err != nil {
+	endOnly := Entry{Title: "T", Org: "O", End: "2021-02"}
+	if err := (CV{Experience: []Entry{ok}, Education: []Entry{endOnly}}).validate(); err != nil {
 		t.Fatal(err)
 	}
 	bad := map[string]Entry{
@@ -69,6 +70,7 @@ func TestValidate(t *testing.T) {
 		"bad start":  {Title: "T", Org: "O", Start: "2020"},
 		"bad end":    {Title: "T", Org: "O", Start: "2020-01", End: "soon"},
 		"ends early": {Title: "T", Org: "O", Start: "2020-05", End: "2020-01"},
+		"no dates":   {Title: "T", Org: "O"},
 	}
 	for name, e := range bad {
 		if err := (CV{Education: []Entry{e}}).validate(); err == nil {
