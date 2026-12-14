@@ -176,16 +176,18 @@
     font-size: 0.875rem;
   }
 
-  /* Proposal for Chris: the theme picker sits at the top right, above the
-     name. The label uses the title font, and the box takes the skill tag
+  /* Proposal for Chris: the theme picker sits centred near the top, with
+     space between it and the name. A negative top margin lifts it into
+     the header's top padding. The label uses the title font, and the box takes the skill tag
      look (blue outline, rounded corners, muted text) with a green arrow.
      The browser's own arrow is removed so it looks the same everywhere. */
   .theme_picker:not([hidden]) {
     display: flex;
     flex-wrap: wrap;
-    justify-content: flex-end;
+    justify-content: center;
     gap: var(--space-xs);
     align-items: center;
+    margin-block: calc(var(--space-s) - var(--space-l)) var(--space-m);
     padding-inline: var(--space-m);
     font-size: 0.875rem;
   }
