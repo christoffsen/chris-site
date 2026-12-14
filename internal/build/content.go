@@ -4,17 +4,29 @@ import (
 	"bytes"
 	"encoding/json"
 	"fmt"
+	"net/url"
 	"os"
 	"time"
 )
 
 // Site holds the settings in content/site.json.
 type Site struct {
+	URL         string   `json:"url"`
 	Title       string   `json:"title"`
 	Description string   `json:"description"`
 	Copyright   string   `json:"copyright"`
 	About       []string `json:"about"`
 	Sample      bool     `json:"sample"`
+}
+
+// validate checks the settings the build relies on. URL is the site's
+// address with no trailing slash, used for sitemap.xml.
+func (s Site) validate() error {
+	u, err := url.Parse(s.URL)
+	if err != nil || u.Scheme != "https" || u.Host == "" || u.Path != "" || u.RawQuery != "" || u.Fragment != "" || u.User != nil {
+		return fmt.Errorf("site.json: url must be https://host with nothing after the host, got %q", s.URL)
+	}
+	return nil
 }
 
 // CV holds content/cv.json.

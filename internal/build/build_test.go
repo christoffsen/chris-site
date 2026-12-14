@@ -45,6 +45,31 @@ func TestRunRepo(t *testing.T) {
 	if _, err := os.Stat(filepath.Join(out, "fonts", "OFL.txt")); err != nil {
 		t.Error("the font license isn't copied: ", err)
 	}
+	sm, err := os.ReadFile(filepath.Join(out, "sitemap.xml"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !strings.Contains(string(sm), "<url><loc>https://celder.ca/</loc></url>") {
+		t.Errorf("sitemap.xml doesn't list the home page:\n%s", sm)
+	}
+}
+
+func TestSiteURL(t *testing.T) {
+	if err := (Site{URL: "https://celder.ca"}).validate(); err != nil {
+		t.Error(err)
+	}
+	for _, bad := range []string{"", "http://celder.ca", "https://celder.ca/", "https://celder.ca/x", "https://celder.ca?q", "https://a@celder.ca", "celder.ca"} {
+		if err := (Site{URL: bad}).validate(); err == nil {
+			t.Errorf("url %q allowed", bad)
+		}
+	}
+}
+
+func TestSitemapEscapes(t *testing.T) {
+	got := string(sitemap("https://x.ca", []string{"/a&b"}))
+	if !strings.Contains(got, "<loc>https://x.ca/a&amp;b</loc>") {
+		t.Errorf("sitemap didn't escape: %s", got)
+	}
 }
 
 func TestSafeOut(t *testing.T) {
