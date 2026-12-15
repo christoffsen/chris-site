@@ -7,7 +7,7 @@ import (
 	"net/url"
 	"os"
 	"path/filepath"
-	"sort"
+	"regexp"
 	"time"
 )
 
@@ -60,7 +60,8 @@ type PointGroup struct {
 }
 
 // Project is one piece of selected work, read from its own file in
-// content/portfolio/. Year is "YYYY". Link and LinkText are optional, but
+// content/portfolio/. Year is optional: "YYYY", "YYYY–YYYY" or
+// "YYYY–present", with an en dash. Link and LinkText are optional, but
 // come together; Link must be https. Sample marks placeholder entries.
 type Project struct {
 	Sample   bool     `json:"sample"`
@@ -72,12 +73,14 @@ type Project struct {
 	LinkText string   `json:"link_text"`
 }
 
+var yearRe = regexp.MustCompile(`^[0-9]{4}(–([0-9]{4}|present))?$`)
+
 func (it Project) validate(file string) error {
 	if it.Name == "" || it.Summary == "" {
 		return fmt.Errorf("%s: a project needs a name and a summary", file)
 	}
-	if _, err := time.Parse("2006", it.Year); err != nil {
-		return fmt.Errorf("%s: year must be YYYY, got %q", file, it.Year)
+	if it.Year != "" && !yearRe.MatchString(it.Year) {
+		return fmt.Errorf("%s: year must be YYYY, YYYY–YYYY or YYYY–present, got %q", file, it.Year)
 	}
 	if (it.Link == "") != (it.LinkText == "") {
 		return fmt.Errorf("%s: link and link_text come together", file)
@@ -91,8 +94,9 @@ func (it Project) validate(file string) error {
 	return nil
 }
 
-// readPortfolio reads every .json file in dir, newest year first, then by
-// name. A missing folder means no projects.
+// readPortfolio reads every .json file in dir in file name order, so a
+// number at the front of a name (01_..., 02_...) sets where it shows. A
+// missing folder means no projects.
 func readPortfolio(dir string) ([]Project, error) {
 	names, err := filepath.Glob(filepath.Join(dir, "*.json"))
 	if err != nil {
@@ -109,12 +113,6 @@ func readPortfolio(dir string) ([]Project, error) {
 		}
 		out = append(out, p)
 	}
-	sort.SliceStable(out, func(i, j int) bool {
-		if out[i].Year != out[j].Year {
-			return out[i].Year > out[j].Year
-		}
-		return out[i].Name < out[j].Name
-	})
 	return out, nil
 }
 
