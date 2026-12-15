@@ -1,7 +1,7 @@
 {
   "sample": false,
   "name": "Spaceplane",
-  "year": "",
+  "year": "2011",
   "summary": "An Asteroids-style Android game with single-player and multiplayer modes, built for a BCIT group project.",
   "tools": [
     "Java",
