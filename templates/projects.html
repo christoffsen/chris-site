@@ -4,8 +4,8 @@
 {{break}}{{end}}{{end}}<ul class="project_list">
 {{range .}}<li class="project_entry">
 <h3>{{.Name}}</h3>
-<p class="project_meta">{{.Year}}</p>
-<p>{{.Summary}}</p>
+{{with .Year}}<p class="project_meta">{{.}}</p>
+{{end}}<p>{{.Summary}}</p>
 {{with .Tools}}<ul class="tag_list">{{range .}}<li>{{.}}</li>{{end}}</ul>
 {{end}}{{if .Link}}<p><a href="{{.Link}}">{{.LinkText}}</a></p>
 {{end}}</li>

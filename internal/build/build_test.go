@@ -125,20 +125,24 @@ func TestProjectValidate(t *testing.T) {
 	for _, ok := range []Project{
 		{Name: "N", Year: "2025", Summary: "S", Link: "https://example.com/", LinkText: "L"},
 		{Name: "N", Year: "2024", Summary: "S"},
+		{Name: "N", Year: "2018–2021", Summary: "S"},
+		{Name: "N", Year: "2021–present", Summary: "S"},
+		{Name: "N", Summary: "S"},
 	} {
 		if err := ok.validate("x.json"); err != nil {
 			t.Error(err)
 		}
 	}
 	bad := map[string]Project{
-		"no name":     {Year: "2025", Summary: "S"},
-		"no summary":  {Name: "N", Year: "2025"},
-		"bad year":    {Name: "N", Year: "25", Summary: "S"},
-		"link alone":  {Name: "N", Year: "2025", Summary: "S", Link: "https://example.com/"},
-		"text alone":  {Name: "N", Year: "2025", Summary: "S", LinkText: "L"},
-		"http link":   {Name: "N", Year: "2025", Summary: "S", Link: "http://example.com/", LinkText: "L"},
-		"script link": {Name: "N", Year: "2025", Summary: "S", Link: "javascript:alert(1)", LinkText: "L"},
-		"relative":    {Name: "N", Year: "2025", Summary: "S", Link: "/x", LinkText: "L"},
+		"no name":      {Year: "2025", Summary: "S"},
+		"no summary":   {Name: "N", Year: "2025"},
+		"bad year":     {Name: "N", Year: "25", Summary: "S"},
+		"hyphen range": {Name: "N", Year: "2018-2021", Summary: "S"},
+		"link alone":   {Name: "N", Year: "2025", Summary: "S", Link: "https://example.com/"},
+		"text alone":   {Name: "N", Year: "2025", Summary: "S", LinkText: "L"},
+		"http link":    {Name: "N", Year: "2025", Summary: "S", Link: "http://example.com/", LinkText: "L"},
+		"script link":  {Name: "N", Year: "2025", Summary: "S", Link: "javascript:alert(1)", LinkText: "L"},
+		"relative":     {Name: "N", Year: "2025", Summary: "S", Link: "/x", LinkText: "L"},
 	}
 	for name, p := range bad {
 		if err := p.validate("x.json"); err == nil {
@@ -150,9 +154,9 @@ func TestProjectValidate(t *testing.T) {
 func TestReadPortfolioOrder(t *testing.T) {
 	dir := t.TempDir()
 	for f, body := range map[string]string{
-		"a.json": `{"name":"Old","year":"2020","summary":"S"}`,
-		"b.json": `{"name":"Zed","year":"2025","summary":"S"}`,
-		"c.json": `{"name":"Abe","year":"2025","summary":"S"}`,
+		"02_b.json": `{"name":"Old","year":"2020","summary":"S"}`,
+		"01_z.json": `{"name":"Zed","year":"2025","summary":"S"}`,
+		"03_a.json": `{"name":"Abe","year":"2025","summary":"S"}`,
 	} {
 		if err := os.WriteFile(filepath.Join(dir, f), []byte(body), 0o644); err != nil {
 			t.Fatal(err)
@@ -166,7 +170,7 @@ func TestReadPortfolioOrder(t *testing.T) {
 	for _, p := range got {
 		names = append(names, p.Name)
 	}
-	if strings.Join(names, ",") != "Abe,Zed,Old" {
+	if strings.Join(names, ",") != "Zed,Old,Abe" {
 		t.Errorf("order = %v", names)
 	}
 	if none, err := readPortfolio(filepath.Join(dir, "missing")); err != nil || len(none) != 0 {

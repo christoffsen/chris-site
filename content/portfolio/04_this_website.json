@@ -1,0 +1,13 @@
+{
+  "sample": false,
+  "name": "This website",
+  "year": "2026",
+  "summary": "A small Go site generator. The build checks every colour pair for contrast and every page for inline code and heading order, the colours follow the visitor's light or dark setting, and a strict security policy blocks anything the site doesn't serve itself.",
+  "tools": [
+    "Go",
+    "nginx",
+    "GitHub Actions"
+  ],
+  "link": "https://github.com/christoffsen/chris-site",
+  "link_text": "Site source on GitHub"
+}

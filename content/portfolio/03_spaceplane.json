@@ -1,0 +1,12 @@
+{
+  "sample": false,
+  "name": "Spaceplane",
+  "year": "",
+  "summary": "An Asteroids-style Android game with single-player and multiplayer modes, built for a BCIT group project.",
+  "tools": [
+    "Java",
+    "Android"
+  ],
+  "link": "https://github.com/christoffsen/spaceplane",
+  "link_text": "Spaceplane source on GitHub"
+}
