@@ -77,3 +77,8 @@ jobs:
           marker="$RUNNER_TEMP/$RELEASE.ready"
           : > "$marker"
           rsync -t -e "$ssh_cmd" "$marker" "deploy@$DEPLOY_HOST:"
+
+      # Fails the run if the live site stops sending its security headers.
+      # The expected values copy the server's nginx config; see the script.
+      - name: Check the live security headers
+        run: scripts/check_headers.sh https://celder.ca
