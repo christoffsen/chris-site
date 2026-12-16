@@ -52,6 +52,22 @@ func TestRunRepo(t *testing.T) {
 	if !strings.Contains(string(sm), "<url><loc>https://celder.ca/</loc></url>") {
 		t.Errorf("sitemap.xml doesn't list the home page:\n%s", sm)
 	}
+	if strings.Contains(string(sm), "404") {
+		t.Errorf("sitemap.xml lists the 404 page:\n%s", sm)
+	}
+
+	nf, err := os.ReadFile(filepath.Join(out, "404.html"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, want := range []string{"<title>Page not found – ", "Page not found</h2>", `<a href="/">`, "/css/main."} {
+		if !strings.Contains(string(nf), want) {
+			t.Errorf("404.html is missing %q", want)
+		}
+	}
+	if strings.Contains(string(nf), "projects_heading") {
+		t.Error("404.html includes the home page's sections")
+	}
 }
 
 func TestSiteURL(t *testing.T) {
