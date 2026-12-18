@@ -5,6 +5,7 @@ import (
 	"bytes"
 	"crypto/sha256"
 	"encoding/hex"
+	"encoding/xml"
 	"errors"
 	"fmt"
 	"html/template"
@@ -36,11 +37,18 @@ func Run(root, out string) error {
 	if err := readJSON(filepath.Join(root, "content", "site.json"), &site); err != nil {
 		return err
 	}
+	if err := site.validate(); err != nil {
+		return err
+	}
 	var cv CV
 	if err := readJSON(filepath.Join(root, "content", "cv.json"), &cv); err != nil {
 		return err
 	}
 	if err := cv.validate(); err != nil {
+		return err
+	}
+	projects, err := readPortfolio(filepath.Join(root, "content", "portfolio"))
+	if err != nil {
 		return err
 	}
 
@@ -76,13 +84,18 @@ func Run(root, out string) error {
 
 	var page bytes.Buffer
 	data := struct {
-		Site Site
-		CV   CV
-	}{site, cv}
+		Site     Site
+		CV       CV
+		Projects []Project
+	}{site, cv, projects}
 	if err := tmpl.ExecuteTemplate(&page, "base.html", data); err != nil {
 		return err
 	}
 	if err := os.WriteFile(filepath.Join(out, "index.html"), page.Bytes(), 0o644); err != nil {
+		return err
+	}
+
+	if err := os.WriteFile(filepath.Join(out, "sitemap.xml"), sitemap(site.URL, []string{"/"}), 0o644); err != nil {
 		return err
 	}
 
@@ -194,4 +207,19 @@ func put(out, rel string, b []byte) error {
 		return err
 	}
 	return os.WriteFile(p, b, 0o644)
+}
+
+// sitemap lists each page's address for search engines. It carries no
+// dates, so the same content always builds the same file.
+func sitemap(base string, pages []string) []byte {
+	var b bytes.Buffer
+	b.WriteString(`<?xml version="1.0" encoding="UTF-8"?>` + "\n")
+	b.WriteString(`<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">` + "\n")
+	for _, p := range pages {
+		b.WriteString("<url><loc>")
+		xml.EscapeText(&b, []byte(base+p))
+		b.WriteString("</loc></url>\n")
+	}
+	b.WriteString("</urlset>\n")
+	return b.Bytes()
 }

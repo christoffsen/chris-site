@@ -1,0 +1,12 @@
+{
+  "sample": false,
+  "name": "EA Game Preservation Archive",
+  "year": "2018–2021",
+  "summary": "Member of EA's Preservation team, curating an internal archive of hundreds of game titles spanning platforms from J2ME to Wii. Built Python and MongoDB pipelines to harvest and transform multi-gigabyte text logs, automating manual workflows and enabling parallel processing.",
+  "tools": [
+    "Python",
+    "MongoDB"
+  ],
+  "link": "",
+  "link_text": ""
+}
