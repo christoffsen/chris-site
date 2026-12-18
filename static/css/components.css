@@ -146,20 +146,44 @@
     font-weight: 600;
   }
 
-  .skills {
+  /* Proposal for Chris: the contact button takes the skip link's colours,
+     and the revealed details reuse the Skills layout. */
+  .contact_button {
+    padding: var(--space-xs) var(--space-s);
+    border: 0;
+    border-radius: 2px;
+    background: var(--color-button_fill);
+    color: var(--color-button_text);
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .contact_button:disabled {
+    cursor: progress;
+  }
+
+  .contact_status:empty {
+    display: none;
+  }
+
+  .skills,
+  .contact_list {
     display: flex;
     flex-direction: column;
     gap: var(--space-s);
   }
 
-  .skill_group {
+  .skill_group,
+  .contact_item {
     display: flex;
     flex-wrap: wrap;
     align-items: baseline;
     gap: var(--space-xs) var(--space-s);
   }
 
-  .skill_group dt {
+  .skill_group dt,
+  .contact_item dt {
     flex: 0 0 10rem;
     font-weight: 600;
   }
