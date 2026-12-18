@@ -82,17 +82,26 @@ func Run(root, out string) error {
 		return err
 	}
 
-	var page bytes.Buffer
-	data := struct {
-		Site     Site
-		CV       CV
-		Projects []Project
-	}{site, cv, projects}
-	if err := tmpl.ExecuteTemplate(&page, "base.html", data); err != nil {
-		return err
-	}
-	if err := os.WriteFile(filepath.Join(out, "index.html"), page.Bytes(), 0o644); err != nil {
-		return err
+	// index.html is the home page. 404.html is what nginx serves, with a
+	// 404 status, for any address the site doesn't have; it shares the
+	// home page's head, header and footer, and stays out of the sitemap.
+	for _, pg := range []struct {
+		file     string
+		notFound bool
+	}{{"index.html", false}, {"404.html", true}} {
+		var page bytes.Buffer
+		data := struct {
+			Site     Site
+			CV       CV
+			Projects []Project
+			NotFound bool
+		}{site, cv, projects, pg.notFound}
+		if err := tmpl.ExecuteTemplate(&page, "base.html", data); err != nil {
+			return err
+		}
+		if err := os.WriteFile(filepath.Join(out, pg.file), page.Bytes(), 0o644); err != nil {
+			return err
+		}
 	}
 
 	if err := os.WriteFile(filepath.Join(out, "sitemap.xml"), sitemap(site.URL, []string{"/"}), 0o644); err != nil {

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{{.Site.Title}}</title>
+<title>{{if .NotFound}}Page not found – {{end}}{{.Site.Title}}</title>
 <meta name="description" content="{{.Site.Description}}">
 <link rel="preload" href="{{asset "fonts/ibm_plex_mono_bold.woff2"}}" as="font" type="font/woff2" crossorigin>
 <script src="{{asset "js/theme.js"}}"></script>
@@ -25,7 +25,7 @@
 {{template "crest.html" .}}
 </header>
 <main id="main" class="page">
-{{template "index.html" .}}
+{{if .NotFound}}{{template "not_found.html" .}}{{else}}{{template "index.html" .}}{{end}}
 </main>
 <footer class="site_footer page">
 <p>© {{.Site.Copyright}}. All rights reserved.</p>
