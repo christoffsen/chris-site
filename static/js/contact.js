@@ -91,6 +91,11 @@
     list.hidden = false;
   }
 
+  // The button stays focusable while the check runs (aria-disabled rather
+  // than disabled), so keyboard and screen reader focus never drops back to
+  // the top of the page.
+  let busy = false;
+
   async function reveal() {
     const r = await fetch("/api/challenge", { cache: "no-store" });
     if (!r.ok) {
@@ -111,7 +116,11 @@
   }
 
   button.addEventListener("click", async function () {
-    button.disabled = true;
+    if (busy) {
+      return;
+    }
+    busy = true;
+    button.setAttribute("aria-disabled", "true");
     status.textContent = "Checking. This takes a second or two.";
     try {
       let details;
@@ -126,10 +135,13 @@
         }
       }
       show(details);
-      button.hidden = true;
       status.textContent = "Contact details shown below.";
+      // Focus moves to the details before the button goes away.
+      list.focus();
+      button.hidden = true;
     } catch (e) {
-      button.disabled = false;
+      busy = false;
+      button.removeAttribute("aria-disabled");
       status.textContent = e instanceof Response && e.status === 429
         ? "Too many tries from your network. Wait a minute, then try again."
         : "The check didn't work this time. Try again in a moment.";

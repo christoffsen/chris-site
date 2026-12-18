@@ -159,12 +159,14 @@
     cursor: pointer;
   }
 
-  .contact_button:disabled {
+  .contact_button[aria-disabled="true"] {
     cursor: progress;
   }
 
+  /* Kept in the page while empty, so screen readers announce its first
+     message; it just takes no room. */
   .contact_status:empty {
-    display: none;
+    margin: 0;
   }
 
   .skills,
