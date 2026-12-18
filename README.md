@@ -1,10 +1,12 @@
 # chris-site
 
-The source of Chris Elder's personal website, celder.ca.
+The source of Chris Elder's personal website. See it live at
+[celder.ca](https://celder.ca).
 
 The site is static HTML and CSS made by a small generator written in Go,
-using only the standard library. There is no framework, no package manager
-and no JavaScript yet.
+using only the standard library. There is no framework and no package
+manager. Two small scripts handle the colours menu and the contact
+details.
 
 ## Building
 
